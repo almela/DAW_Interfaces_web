@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Davante Supermarket</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+        <!-- Font Awesome para los iconos -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link rel="stylesheet" href="assets/css/estilos.css" />
+    </head>
+    <body>
+        <header class="top-header">
+            <div class="header-contenido">
+                <div class="logo">
+                    <img src="assets/img/logo_supermarket.png" alt="Davante Supermarket" />
+                </div>
+
+                <div class="buscador">
+                    <input type="text" placeholder="Buscar" />
+                </div>
+
+                <div class="header-iconos">
+                    <button class="icon-btn tooltip">
+                        <i class="fa-regular fa-user"></i>
+                        <span class="tooltip-text">Identifícate para empezar a comprar</span>
+                    </button>
+                    <button class="icon-btn cart-btn" aria-label="Carrito">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge" id="items-carrito">0</span>
+                    </button>
+                    <button class="menu-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li><a href="#">Frutas</a></li>
+                    <li><a href="#">Verduras</a></li>
+                    <li><a href="#">Bebidas</a></li>
+                    <li><a href="#">Limpieza</a></li>
+                    <li><a href="#">Carnicería</a></li>
+                    <li><a href="#">Charcutería</a></li>
+                    <li><a href="#">Pescadería</a></li>
+                    <li class="oferta"><a href="#">Ofertas</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="banner"><strong>¡Oferta Especial!</strong> Productos destacados en promoción.</section>
+
+        <main class="container">
+            <section id="inicio-supermercado" class="seccion active">
+                <section>
+                    <h2>Destacados</h2>
+
+                    <div class="destacados-grid">
+                        <article
+                            class="destacado"
+                            data-id="1"
+                            data-categoria="Verduras"
+                            data-valoraciones="252"
+                            data-descripcion="La cesta de verdura contiene:
+                            - Dos (2) calabacines
+                            - Dos (2) berenjenas
+                            - Dos (2) pimientos
+                            - Una (1) lechuga
+                            - Cuatro (4) patatas
+                            - Cuatro (4) tomates"
+                            data-stock="4"
+                        >
+                            <div class="destacado-info">
+                                <span class="recomendado">Recomendado</span>
+                                <span class="tag">Oferta</span>
+
+                                <p class="precio-grande">24,49 <span>€</span></p>
+                                <p class="nombre">Cesta de verdura</p>
+
+                                <button class="btn-add">Agregar</button>
+                            </div>
+
+                            <div class="destacado-img">
+                                <img src="assets/img/productos/verduras.png" alt="Cesta verduras" />
+                            </div>
+                        </article>
+
+                        <article class="destacado" data-id="2" data-valoraciones="101" data-categoria="Limpieza" data-descripcion="Suavizante para ropa delicada, con aroma a caramelo." data-stock="0">
+                            <div class="destacado-info">
+                                <span class="recomendado">Recomendado</span>
+                                <span class="tag">Oferta</span>
+
+                                <p class="precio-grande">1,59 <span>€</span></p>
+                                <p class="nombre">Suavizante caramelo</p>
+
+                                <button class="btn-add">Agregar</button>
+                            </div>
+
+                            <div class="destacado-img">
+                                <img src="assets/img/productos/suavizante.png" alt="Suavizante" />
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </section>
+
+            <section id="producto-destacado" class="seccion">
+                <p class="breadcrumbs">Inicio / <span id="breadcrumb-categoria"></span> / <span id="breadcrumb-nombre"></span></p>
+
+                <h1 id="detalle-nombre-titulo"></h1>
+
+                <div class="producto-detalle-card">
+                    <div class="detalle-info">
+                        <p class="precio-grande-detalle"><span id="detalle-precio"></span></p>
+
+                        <div class="valoraciones">★★★★★ <span id="detalle-valoraciones"></span></div>
+
+                        <div class="descripcion">
+                            <p id="detalle-descripcion"></p>
+                        </div>
+
+                        <div class="stock" id="stock-container">
+                            <span class="stock-dot"></span>
+                            <span id="detalle-stock"></span>
+                        </div>
+                    </div>
+
+                    <div class="detalle-img">
+                        <img id="detalle-img" src="" alt="" />
+                    </div>
+                </div>
+
+                <div class="detalle-acciones">
+                    <button class="btn-back" id="back-home">< Volver a inicio</button>
+                    <button class="btn-add">Agregar al carrito</button>
+                </div>
+            </section>
+            <section>
+                <h2>Categorías</h2>
+                <div class="categorias-grid">
+                    <article class="categoria">
+                        <div class="categoria-info">
+                            <h3>Frutas</h3>
+                            <p>La mejor selección de fruta fresca</p>
+                        </div>
+                        <img src="assets/img/productos/fruta.png" alt="Frutas" />
+                    </article>
+
+                    <article class="categoria">
+                        <div class="categoria-info">
+                            <h3>Verduras</h3>
+                            <p>La mejor selección de verdura</p>
+                        </div>
+                        <img src="assets/img/productos/verduras.png" alt="Verduras" />
+                    </article>
+
+                    <article class="categoria">
+                        <div class="categoria-info">
+                            <h3>Carnicería</h3>
+                            <p>La mejor selección de carne</p>
+                        </div>
+                        <img src="assets/img/productos/carne.png" alt="Carnicería" />
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Productos</h2>
+                <div class="productos-grid">
+                    <article class="producto" data-id="101">
+                        <img src="assets/img/productos/naranjas.png" alt="Naranjas" />
+
+                        <h3>Naranjas</h3>
+
+                        <div class="estrellas">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+
+                        <p class="precio">0,99€ <span>kg</span></p>
+
+                        <button class="btn-add">Agregar</button>
+                    </article>
+
+                    <article class="producto" data-id="102">
+                        <img src="assets/img/productos/papel.png" alt="Rollo de papel" />
+
+                        <h3>Rollo papel</h3>
+
+                        <div class="estrellas">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+
+                        <p class="precio">0,29€ <span>ud</span></p>
+
+                        <button class="btn-add">Agregar</button>
+                    </article>
+
+                    <article class="producto" data-id="103">
+                        <img src="assets/img/productos/merluza.png" alt="Merluza" />
+
+                        <h3>Merluza</h3>
+
+                        <div class="estrellas">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+
+                        <p class="precio">4,99€ <span>kg</span></p>
+
+                        <button class="btn-add">Agregar</button>
+                    </article>
+
+                    <article class="producto" data-id="104">
+                        <img src="assets/img/productos/longanizas.png" alt="Longanizas" />
+
+                        <h3>Longanizas</h3>
+
+                        <div class="estrellas">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+
+                        <p class="precio">2,34€ <span>kg</span></p>
+
+                        <button class="btn-add">Agregar</button>
+                    </article>
+
+                    <article class="producto" data-id="106">
+                        <img src="assets/img/productos/abrillantador.png" alt="Abrillantador" />
+
+                        <h3>Abrillantador</h3>
+
+                        <div class="estrellas">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+
+                        <p class="precio">3,99€ <span>ud</span></p>
+
+                        <button class="btn-add">Agregar</button>
+                    </article>
+
+                    <article class="producto" data-id="107">
+                        <img src="assets/img/productos/lechuga.png" alt="Lechuga" />
+
+                        <h3>Lechuga</h3>
+
+                        <div class="estrellas">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+
+                        <p class="precio">0,99€ <span>ud</span></p>
+
+                        <button class="btn-add">Agregar</button>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">© 2025 - Davante Supermarket</footer>
+
+        <script src="assets/js/app.js"></script>
+    </body>
+</html>
